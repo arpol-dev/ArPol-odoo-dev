@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="mcp_enabled_model_view_list_inherit" model="ir.ui.view">
+        <field name="name">mcp.enabled.model.list.much.upgrade</field>
+        <field name="model">mcp.enabled.model</field>
+        <field name="inherit_id" ref="mcp_server.mcp_enabled_model_view_list" />
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="decoration-danger">no_access</attribute>
+            </xpath>
+            <xpath expr="//field[@name='allow_read']" position="before">
+                <field name="no_access" widget="boolean_toggle" />
+            </xpath>
+            <xpath expr="//field[@name='allow_read']" position="attributes">
+                <attribute name="readonly">no_access</attribute>
+            </xpath>
+            <xpath expr="//field[@name='allow_create']" position="attributes">
+                <attribute name="readonly">no_access</attribute>
+            </xpath>
+            <xpath expr="//field[@name='allow_write']" position="attributes">
+                <attribute name="readonly">no_access</attribute>
+            </xpath>
+            <xpath expr="//field[@name='allow_unlink']" position="attributes">
+                <attribute name="readonly">no_access</attribute>
+            </xpath>
+            <xpath expr="//field[@name='allow_method_calls']" position="attributes">
+                <attribute name="readonly">no_access</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mcp_enabled_model_view_form_inherit" model="ir.ui.view">
+        <field name="name">mcp.enabled.model.form.much.upgrade</field>
+        <field name="model">mcp.enabled.model</field>
+        <field name="inherit_id" ref="mcp_server.mcp_enabled_model_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info mb-0" role="status">
+                    A model without MCP configuration is readable through MCP, within the
+                    Odoo access rights of the user. Configure a model to grant more
+                    operations, or tick No Access to block it.
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='allow_read']" position="before">
+                <field name="no_access" />
+            </xpath>
+            <xpath expr="//field[@name='allow_read']" position="attributes">
+                <attribute name="readonly">no_access</attribute>
+            </xpath>
+            <xpath expr="//field[@name='allow_create']" position="attributes">
+                <attribute name="readonly">no_access</attribute>
+            </xpath>
+            <xpath expr="//field[@name='allow_write']" position="attributes">
+                <attribute name="readonly">no_access</attribute>
+            </xpath>
+            <xpath expr="//field[@name='allow_unlink']" position="attributes">
+                <attribute name="readonly">no_access</attribute>
+            </xpath>
+            <xpath expr="//field[@name='allow_method_calls']" position="attributes">
+                <attribute name="readonly">no_access</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mcp_enabled_model_view_search_inherit" model="ir.ui.view">
+        <field name="name">mcp.enabled.model.search.much.upgrade</field>
+        <field name="model">mcp.enabled.model</field>
+        <field name="inherit_id" ref="mcp_server.mcp_enabled_model_view_search" />
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='allow_read']" position="before">
+                <filter string="No Access" name="no_access" domain="[('no_access', '=', True)]" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

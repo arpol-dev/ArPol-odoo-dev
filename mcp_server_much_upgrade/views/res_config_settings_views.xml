@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form_mcp_much_upgrade" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.mcp.much.upgrade</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mcp_server.res_config_settings_view_form_mcp" />
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='mcp_enable_oauth_setting']" position="attributes">
+                <attribute name="help">Let browser clients sign in with Odoo via OAuth 2.1 (off by default)</attribute>
+                <attribute name="title">Lets AI clients such as Claude.ai or ChatGPT connect after the user logs in to Odoo; API keys work either way. When this is off, the OAuth routes and discovery documents answer HTTP 404. Off after installation.</attribute>
+            </xpath>
+            <xpath expr="//setting[@id='mcp_enable_rate_limiting_setting']" position="attributes">
+                <attribute name="help">Enforce request limits to prevent API abuse (on by default)</attribute>
+                <attribute name="title">Limits the requests per minute of each user on the MCP routes. Each Odoo worker counts on its own. On after installation.</attribute>
+            </xpath>
+            <xpath expr="//setting[@id='mcp_enable_oauth_setting']" position="after">
+                <setting
+                    id="mcp_allow_oauth_dcr_setting"
+                    title="Lets any AI client register itself on /mcp/oauth/register before the OAuth login. When this is off, only the OAuth clients created by an administrator can connect: the registration address answers HTTP 404 and is no longer advertised in the OAuth discovery document."
+                    help="Let unknown AI clients register themselves before the OAuth login"
+                    invisible="not mcp_enabled or not mcp_enable_oauth"
+                >
+                    <field name="mcp_allow_oauth_dcr" />
+                </setting>
+            </xpath>
+            <xpath expr="//setting[@id='mcp_link_ttl_hours_setting']" position="before">
+                <setting
+                    id="mcp_allow_attachment_download_links_setting"
+                    title="Lets the read_attachment tool create download links that work without an Odoo login until they expire. When this is off, attachments are only read inline (text and images)."
+                    help="Let read_attachment create download links usable without login"
+                >
+                    <field name="mcp_allow_attachment_download_links" />
+                </setting>
+            </xpath>
+            <xpath expr="//setting[@id='mcp_link_ttl_hours_setting']" position="attributes">
+                <attribute name="invisible">not mcp_allow_attachment_download_links</attribute>
+            </xpath>
+            <xpath expr="//setting[@id='mcp_link_ttl_hours_setting']" position="after">
+                <setting
+                    id="mcp_allow_external_chatter_messages_setting"
+                    title="Lets the post_message tool post comments that notify the followers and send messages to the contacts given by the AI client, which can email customers. When this is off, the tool only posts internal notes."
+                    help="Let post_message notify followers and contacts (off: internal notes only)"
+                >
+                    <field name="mcp_allow_external_chatter_messages" />
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
