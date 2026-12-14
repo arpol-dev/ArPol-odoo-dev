@@ -7,6 +7,7 @@ les modèles lisibles par défaut (outil ``list_models``, routes REST ``/mcp/mod
 Elles sont donc enveloppées au chargement du module. L'enveloppe ne change rien pour une
 base où ce module n'est pas installé (même serveur, plusieurs bases).
 """
+
 import logging
 
 from odoo.addons.mcp_server.controllers import utils as mcp_utils
@@ -54,7 +55,9 @@ def _wrap_get_model_allowed_operations(original):
 
 
 if not getattr(mcp_utils.get_enabled_models, "_mcp_much_upgrade", False):
-    mcp_utils.get_enabled_models = _wrap_get_enabled_models(mcp_utils.get_enabled_models)
+    mcp_utils.get_enabled_models = _wrap_get_enabled_models(
+        mcp_utils.get_enabled_models
+    )
 if not getattr(mcp_utils.get_model_allowed_operations, "_mcp_much_upgrade", False):
     mcp_utils.get_model_allowed_operations = _wrap_get_model_allowed_operations(
         mcp_utils.get_model_allowed_operations

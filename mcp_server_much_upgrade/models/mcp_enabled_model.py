@@ -61,7 +61,11 @@ class McpEnabledModel(models.Model):
         Exclus : modèles inconnus, abstraits, transitoires (assistants) et les
         modèles internes du serveur MCP (``mcp.*`` : jetons, journaux, réglages).
         """
-        if not model_name or model_name.startswith("mcp.") or model_name not in self.env:
+        if (
+            not model_name
+            or model_name.startswith("mcp.")
+            or model_name not in self.env
+        ):
             return False
         model = self.env[model_name]
         return not (model._abstract or model._transient)
@@ -124,10 +128,16 @@ class McpEnabledModel(models.Model):
                 entries[model_name] = {op: op == "read" for op in OPERATIONS}
         names = {
             ir_model.model: ir_model.name
-            for ir_model in self.env["ir.model"].search([("model", "in", list(entries))])
+            for ir_model in self.env["ir.model"].search(
+                [("model", "in", list(entries))]
+            )
         }
         return [
-            {"model": model_name, "name": names[model_name], "operations": entries[model_name]}
+            {
+                "model": model_name,
+                "name": names[model_name],
+                "operations": entries[model_name],
+            }
             for model_name in sorted(entries)
             if model_name in names
         ]
@@ -153,21 +163,33 @@ class McpEnabledModel(models.Model):
         suivante.
         """
         params = self.env["ir.config_parameter"].sudo()
-        done = {name for name in (params.get_param(SEEDED_PARAM) or "").split(",") if name}
+        done = {
+            name for name in (params.get_param(SEEDED_PARAM) or "").split(",") if name
+        }
         for model_name in BLOCKED_MODELS:
             if model_name in done:
                 continue
-            ir_model = self.env["ir.model"].sudo().search([("model", "=", model_name)], limit=1)
+            ir_model = (
+                self.env["ir.model"]
+                .sudo()
+                .search([("model", "=", model_name)], limit=1)
+            )
             if not ir_model:
                 continue
-            exists = self.sudo().with_context(active_test=False).search_count(
-                [("model_id", "=", ir_model.id)]
+            exists = (
+                self.sudo()
+                .with_context(active_test=False)
+                .search_count([("model_id", "=", ir_model.id)])
             )
             if not exists:
-                vals = {"model_id": ir_model.id, "no_access": True, "notes": _(
-                    "Blocked at installation by MCP Server – Security and Access "
-                    "Upgrade: this model holds secrets or credentials."
-                )}
+                vals = {
+                    "model_id": ir_model.id,
+                    "no_access": True,
+                    "notes": _(
+                        "Blocked at installation by MCP Server – Security and Access "
+                        "Upgrade: this model holds secrets or credentials."
+                    ),
+                }
                 vals.update({"allow_" + op: False for op in OPERATIONS})
                 self.sudo().create(vals)
             done.add(model_name)

@@ -17,8 +17,8 @@ class ResConfigSettings(models.TransientModel):
     # le paramètre n'existe pas encore ; l'installation pose aussi les paramètres).
     mcp_enable_oauth = fields.Boolean(
         default=False,
-        help="Lets AI clients such as Claude.ai or ChatGPT connect after the user logs in "
-        "to Odoo; API keys work either way. When this is off, the OAuth routes and "
+        help="Lets AI clients such as Claude.ai or ChatGPT connect after the user logs "
+        "in to Odoo; API keys work either way. When this is off, the OAuth routes and "
         "discovery documents answer HTTP 404. Off after installation.",
     )
     mcp_enable_rate_limiting = fields.Boolean(

@@ -1,0 +1,197 @@
+# Translation of Odoo Server.
+# French translation of mcp_server_much_upgrade
+# This file contains the translation of the following modules:
+# 	* mcp_server_much_upgrade
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 14:30+0000\n"
+"PO-Revision-Date: 2026-12-14 14:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: mcp_server_much_upgrade
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.mcp_enabled_model_view_form_inherit
+msgid ""
+"A model without MCP configuration is readable through MCP, within the\n"
+"                    Odoo access rights of the user. Configure a model to grant more\n"
+"                    operations, or tick No Access to block it."
+msgstr "Un modèle sans configuration MCP est lisible par MCP, dans la limite des droits d'accès Odoo de l'utilisateur. Configurez un modèle pour accorder d'autres opérations, ou cochez Aucun accès pour le bloquer."
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model.fields,field_description:mcp_server_much_upgrade.field_res_config_settings__mcp_allow_attachment_download_links
+msgid "Allow Attachment Download Links"
+msgstr "Autoriser les liens de téléchargement des pièces jointes"
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model.fields,field_description:mcp_server_much_upgrade.field_res_config_settings__mcp_allow_external_chatter_messages
+msgid "Allow Chatter Comments to Partners"
+msgstr "Autoriser les commentaires du chatter vers les contacts"
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model.fields,field_description:mcp_server_much_upgrade.field_res_config_settings__mcp_allow_oauth_dcr
+msgid "Allow Dynamic Client Registration"
+msgstr "Autoriser l'inscription dynamique des clients"
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_enabled_model.py:0
+msgid ""
+"Blocked at installation by MCP Server – Security and Access Upgrade: this "
+"model holds secrets or credentials."
+msgstr "Bloqué à l'installation par MCP Server – Security and Access Upgrade : ce modèle contient des secrets ou des identifiants."
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model.fields,help:mcp_server_much_upgrade.field_mcp_enabled_model__no_access
+msgid ""
+"Blocks every MCP access to this model, whatever the other settings. A model "
+"without any MCP configuration is readable by default (the Odoo access rights"
+" of the user still apply)."
+msgstr "Bloque tout accès MCP à ce modèle, quels que soient les autres réglages. Un modèle sans configuration MCP est lisible par défaut (les droits d'accès Odoo de l'utilisateur s'appliquent toujours)."
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_mixin.py:0
+msgid ""
+"Chatter comments that notify followers are not allowed through MCP: post an "
+"internal note (subtype 'note') instead. An administrator can allow them in "
+"the MCP Server settings."
+msgstr "Les commentaires du chatter qui notifient les abonnés ne sont pas autorisés par MCP : publiez plutôt une note interne (subtype 'note'). Un administrateur peut les autoriser dans les réglages de MCP Server."
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model,name:mcp_server_much_upgrade.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_mixin.py:0
+msgid ""
+"Download links are disabled in the MCP Server settings: this attachment can "
+"only be read inline."
+msgstr "Les liens de téléchargement sont désactivés dans les réglages de MCP Server : cette pièce jointe ne peut être lue que directement."
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model.fields,field_description:mcp_server_much_upgrade.field_res_config_settings__mcp_enable_oauth
+msgid "Enable OAuth 2.1 Access"
+msgstr ""
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model.fields,field_description:mcp_server_much_upgrade.field_res_config_settings__mcp_enable_rate_limiting
+msgid "Enable Rate Limiting"
+msgstr ""
+
+#. module: mcp_server_much_upgrade
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.res_config_settings_view_form_mcp_much_upgrade
+msgid "Enforce request limits to prevent API abuse (on by default)"
+msgstr "Limiter le nombre de requêtes pour éviter les abus (activé par défaut)"
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_enabled_model.py:0
+msgid "Invalid operation: %(operation)s"
+msgstr "Opération invalide : %(operation)s"
+
+#. module: mcp_server_much_upgrade
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.res_config_settings_view_form_mcp_much_upgrade
+msgid "Let browser clients sign in with Odoo via OAuth 2.1 (off by default)"
+msgstr "Permettre aux clients web de se connecter avec Odoo par OAuth 2.1 (désactivé par défaut)"
+
+#. module: mcp_server_much_upgrade
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.res_config_settings_view_form_mcp_much_upgrade
+msgid ""
+"Let post_message notify followers and contacts (off: internal notes only)"
+msgstr "Permettre à post_message de notifier les abonnés et les contacts (désactivé : notes internes seulement)"
+
+#. module: mcp_server_much_upgrade
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.res_config_settings_view_form_mcp_much_upgrade
+msgid "Let read_attachment create download links usable without login"
+msgstr "Permettre à read_attachment de créer des liens de téléchargement utilisables sans connexion"
+
+#. module: mcp_server_much_upgrade
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.res_config_settings_view_form_mcp_much_upgrade
+msgid "Let unknown AI clients register themselves before the OAuth login"
+msgstr "Permettre aux clients IA inconnus de s'inscrire eux-mêmes avant la connexion OAuth"
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model.fields,help:mcp_server_much_upgrade.field_res_config_settings__mcp_enable_oauth
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.res_config_settings_view_form_mcp_much_upgrade
+msgid ""
+"Lets AI clients such as Claude.ai or ChatGPT connect after the user logs in "
+"to Odoo; API keys work either way. When this is off, the OAuth routes and "
+"discovery documents answer HTTP 404. Off after installation."
+msgstr "Permet aux clients IA comme Claude.ai ou ChatGPT de se connecter une fois l'utilisateur identifié sur Odoo ; les clés API fonctionnent dans tous les cas. Désactivé, les routes OAuth et les documents de découverte répondent HTTP 404. Désactivé après l'installation."
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model.fields,help:mcp_server_much_upgrade.field_res_config_settings__mcp_allow_oauth_dcr
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.res_config_settings_view_form_mcp_much_upgrade
+msgid ""
+"Lets any AI client register itself on /mcp/oauth/register before the OAuth "
+"login. When this is off, only the OAuth clients created by an administrator "
+"can connect: the registration address answers HTTP 404 and is no longer "
+"advertised in the OAuth discovery document."
+msgstr "Permet à tout client IA de s'inscrire sur /mcp/oauth/register avant la connexion OAuth. Désactivé, seuls les clients OAuth créés par un administrateur peuvent se connecter : l'adresse d'inscription répond HTTP 404 et n'est plus annoncée dans le document de découverte OAuth."
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model.fields,help:mcp_server_much_upgrade.field_res_config_settings__mcp_allow_external_chatter_messages
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.res_config_settings_view_form_mcp_much_upgrade
+msgid ""
+"Lets the post_message tool post comments that notify the followers and send "
+"messages to the contacts given by the AI client, which can email customers. "
+"When this is off, the tool only posts internal notes."
+msgstr "Permet à l'outil post_message de publier des commentaires qui notifient les abonnés et d'envoyer des messages aux contacts indiqués par le client IA, ce qui peut envoyer des e-mails aux clients. Désactivé, l'outil ne publie que des notes internes."
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model.fields,help:mcp_server_much_upgrade.field_res_config_settings__mcp_allow_attachment_download_links
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.res_config_settings_view_form_mcp_much_upgrade
+msgid ""
+"Lets the read_attachment tool create download links that work without an "
+"Odoo login until they expire. When this is off, attachments are only read "
+"inline (text and images)."
+msgstr "Permet à l'outil read_attachment de créer des liens de téléchargement utilisables sans connexion Odoo jusqu'à leur expiration. Désactivé, les pièces jointes ne sont lues que directement (texte et images)."
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model.fields,help:mcp_server_much_upgrade.field_res_config_settings__mcp_enable_rate_limiting
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.res_config_settings_view_form_mcp_much_upgrade
+msgid ""
+"Limits the requests per minute of each user on the MCP routes. Each Odoo "
+"worker counts on its own. On after installation."
+msgstr "Limite le nombre de requêtes par minute de chaque utilisateur sur les routes MCP. Chaque processus Odoo compte séparément. Activé après l'installation."
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model,name:mcp_server_much_upgrade.model_mcp_enabled_model
+msgid "MCP Enabled Model"
+msgstr ""
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model,name:mcp_server_much_upgrade.model_mcp_mixin
+msgid "MCP Tool Mixin"
+msgstr ""
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model.fields,field_description:mcp_server_much_upgrade.field_mcp_enabled_model__no_access
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.mcp_enabled_model_view_search_inherit
+msgid "No Access"
+msgstr "Aucun accès"
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_mixin.py:0
+msgid ""
+"Notifying contacts (partner_ids) is not allowed through MCP: post the note "
+"without recipients. An administrator can allow it in the MCP Server "
+"settings."
+msgstr "La notification de contacts (partner_ids) n'est pas autorisée par MCP : publiez la note sans destinataire. Un administrateur peut l'autoriser dans les réglages de MCP Server."
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_mixin.py:0
+msgid "no link, download links are disabled in the MCP settings"
+msgstr "aucun lien, les liens de téléchargement sont désactivés dans les réglages MCP"

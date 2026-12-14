@@ -4,7 +4,7 @@
 {
     "name": "MCP Server – Security and Access Upgrade",
     "version": "18.0.1.0.0",
-    "summary": "Hardened defaults and read-by-default model access for the much. MCP Server add-on",
+    "summary": "Hardened defaults and read-by-default model access for MCP Server",
     "description": """
 MCP Server – Security and Access Upgrade
 ========================================
@@ -31,5 +31,6 @@ modifying it:
         "views/res_config_settings_views.xml",
     ],
     "post_init_hook": "post_init_hook",
+    "auto_install": True,
     "installable": True,
 }

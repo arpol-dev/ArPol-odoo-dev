@@ -30,9 +30,10 @@ class McpMixin(models.AbstractModel):
             if subtype == "comment":
                 raise UserError(
                     _(
-                        "Chatter comments that notify followers are not allowed through "
-                        "MCP: post an internal note (subtype 'note') instead. An "
-                        "administrator can allow them in the MCP Server settings."
+                        "Chatter comments that notify followers are not allowed "
+                        "through MCP: post an internal note (subtype 'note') "
+                        "instead. An administrator can allow them in the MCP "
+                        "Server settings."
                     )
                 )
             if partner_ids:
@@ -70,7 +71,9 @@ class McpMixin(models.AbstractModel):
         # quand les liens sont désactivés, aucun jeton n'est créé et le texte l'indique.
         if not self._mcp_gates()._mcp_download_links_allowed():
             return {
-                "download_path": _("no link, download links are disabled in the MCP settings"),
+                "download_path": _(
+                    "no link, download links are disabled in the MCP settings"
+                ),
                 "download_url": None,
                 "expires_at": "-",
             }

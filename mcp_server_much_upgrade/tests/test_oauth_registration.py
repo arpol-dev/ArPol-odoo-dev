@@ -44,5 +44,7 @@ class TestOAuthRegistration(HttpCase):
     def test_registration_enabled(self):
         self._set_dcr(True)
         metadata = self._metadata()
-        self.assertTrue(metadata["registration_endpoint"].endswith("/mcp/oauth/register"))
+        self.assertTrue(
+            metadata["registration_endpoint"].endswith("/mcp/oauth/register")
+        )
         self.assertNotEqual(self._register().status_code, 404)

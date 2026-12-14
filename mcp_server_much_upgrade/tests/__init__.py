@@ -1,3 +1,1 @@
-from . import test_model_access
-from . import test_settings_and_tools
-from . import test_oauth_registration
+from . import test_model_access, test_oauth_registration, test_settings_and_tools
