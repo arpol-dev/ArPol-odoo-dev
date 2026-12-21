@@ -44,6 +44,30 @@ Model access
 * The ``list_models`` tool and the ``/mcp/models`` REST route list the configured models
   and the models readable by default that the user can read.
 
+Rules per user
+==============
+
+* A configuration has a **Users** field. Empty: the rule applies to everyone (as before).
+  Filled: only those users get these rights. There are no user groups, users are chosen
+  one by one.
+* A model can have **several rules**: one for everyone (at most one active) and any number
+  of rules for chosen users. For a user, the rights of all the rules that apply to him
+  **add up**: an operation is allowed if one of those rules allows it.
+* **No Access always wins**: if a blocking rule applies to a user, nothing else can
+  reopen the model for him. A blocking rule with chosen users blocks only them; a
+  blocking rule for everyone (such as those created at installation) cannot be
+  lifted by a rule for one user.
+* A user to whom no rule applies falls back to the default: read only, within the Odoo
+  access rights. A model whose only rules concern other users is therefore read only for
+  him.
+* Each person connects with their own OAuth login or API key, so the MCP rights follow
+  the Odoo user who is calling. The rules never extend the Odoo access rights and record
+  rules of the user: they only decide what MCP may do within them.
+* Deleting the last user of a rule archives the rule, so that it does not turn into a rule
+  for everyone. Archived rules are ignored.
+* The rules are ordinary records (MCP > Models), not code: they can be reviewed and
+  changed without a deployment.
+
 Credits
 =======
 

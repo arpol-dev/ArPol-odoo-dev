@@ -3,7 +3,7 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 {
     "name": "MCP Server – Security and Access Upgrade",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "summary": "Hardened defaults and read-by-default model access for MCP Server",
     "description": """
 MCP Server – Security and Access Upgrade
@@ -18,6 +18,9 @@ modifying it:
 * model access: a model without MCP configuration is readable (Odoo access rights still
   apply), a configuration can block a model ("No Access") or grant read, write, create
   and delete;
+* rules per user: a model configuration can be limited to selected users (no user
+  means everyone); the rights of all the rules that apply to a user add up, except
+  No Access which always wins;
 * models holding secrets or credentials are blocked at installation.
 """,
     "author": "ArPol",

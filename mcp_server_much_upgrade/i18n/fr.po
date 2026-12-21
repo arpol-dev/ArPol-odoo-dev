@@ -195,3 +195,57 @@ msgstr "La notification de contacts (partner_ids) n'est pas autorisée par MCP :
 #: code:addons/mcp_server_much_upgrade/models/mcp_mixin.py:0
 msgid "no link, download links are disabled in the MCP settings"
 msgstr "aucun lien, les liens de téléchargement sont désactivés dans les réglages MCP"
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model.constraint,message:mcp_server_much_upgrade.constraint_mcp_enabled_model_unique_model
+msgid "A model configuration needs a model."
+msgstr "Une configuration de modèle doit porter sur un modèle."
+
+#. module: mcp_server_much_upgrade
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.mcp_enabled_model_view_search_inherit
+msgid "All Users"
+msgstr "Tous les utilisateurs"
+
+#. module: mcp_server_much_upgrade
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.mcp_enabled_model_view_form_inherit
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.mcp_enabled_model_view_list_inherit
+msgid "All users"
+msgstr "Tous les utilisateurs"
+
+#. module: mcp_server_much_upgrade
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.mcp_enabled_model_view_form_inherit
+msgid "No user selected: this rule applies to all users."
+msgstr "Aucun utilisateur sélectionné : cette règle s'applique à tous les utilisateurs."
+
+#. module: mcp_server_much_upgrade
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.mcp_enabled_model_view_search_inherit
+msgid "Specific Users"
+msgstr "Utilisateurs précis"
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_enabled_model.py:0
+msgid ""
+"The model '%(name)s' already has a rule for all users. Select the users this "
+"rule applies to, or edit the existing rule."
+msgstr "Le modèle « %(name)s » a déjà une règle pour tous les utilisateurs. Sélectionnez les utilisateurs auxquels cette règle s'applique, ou modifiez la règle existante."
+
+#. module: mcp_server_much_upgrade
+#: model_terms:ir.ui.view,arch_db:mcp_server_much_upgrade.mcp_enabled_model_view_form_inherit
+msgid ""
+"This rule only applies to the selected users. The rights of the rules that "
+"apply to a user add up, except No Access, which always wins."
+msgstr "Cette règle ne s'applique qu'aux utilisateurs sélectionnés. Les droits des règles qui s'appliquent à un utilisateur s'additionnent, sauf Aucun accès, qui l'emporte toujours."
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model.fields,field_description:mcp_server_much_upgrade.field_mcp_enabled_model__user_ids
+msgid "Users"
+msgstr "Utilisateurs"
+
+#. module: mcp_server_much_upgrade
+#: model:ir.model.fields,help:mcp_server_much_upgrade.field_mcp_enabled_model__user_ids
+msgid ""
+"Users this rule applies to. Leave empty to apply the rule to every user. A "
+"model can have several rules: the rights of all the rules that apply to a "
+"user add up (except No Access, which always wins)."
+msgstr "Utilisateurs auxquels s'applique la règle. Laisser vide pour l'appliquer à tous les utilisateurs. Un modèle peut avoir plusieurs règles : les droits de toutes les règles qui s'appliquent à un utilisateur s'additionnent (sauf Aucun accès, qui l'emporte toujours)."

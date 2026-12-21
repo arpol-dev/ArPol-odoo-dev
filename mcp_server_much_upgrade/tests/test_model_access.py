@@ -141,7 +141,7 @@ class TestModelAccess(TransactionCase):
                 continue
             self.assertFalse(user_env[model_name].has_access("read"), model_name)
         for model_name in entries:
-            if not self.gates._mcp_get_config(model_name):
+            if not self.gates._mcp_get_configs(model_name):
                 self.assertTrue(user_env[model_name].has_access("read"), model_name)
 
     def test_effective_models_list_configured_and_blocked(self):

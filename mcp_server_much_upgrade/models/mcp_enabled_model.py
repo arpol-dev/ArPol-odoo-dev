@@ -38,6 +38,53 @@ class McpEnabledModel(models.Model):
         "access rights of the user still apply).",
     )
 
+    user_ids = fields.Many2many(
+        "res.users",
+        "mcp_enabled_model_user_rel",
+        "config_id",
+        "user_id",
+        string="Users",
+        domain=[("share", "=", False)],
+        help="Users this rule applies to. Leave empty to apply the rule to every "
+        "user. A model can have several rules: the rights of all the rules that "
+        "apply to a user add up (except No Access, which always wins).",
+    )
+
+    # Le module d'origine impose une seule configuration par modèle (UNIQUE(model_id)) :
+    # impossible alors d'avoir une règle générale et des règles par utilisateur. Une
+    # contrainte se remplace par son nom : la définition ci-dessous annule l'unicité
+    # (CHECK sans effet, la colonne est déjà obligatoire). L'unicité de la règle
+    # « tout le monde » est reprise par ``_check_single_global_rule``.
+    _sql_constraints = [
+        (
+            "unique_model",
+            "CHECK(model_id IS NOT NULL)",
+            "A model configuration needs a model.",
+        )
+    ]
+
+    @api.constrains("model_id", "active", "user_ids")
+    def _check_single_global_rule(self):
+        """Une seule règle active « tout le monde » par modèle, comme avant."""
+        for record in self.filtered(lambda rec: rec.active and not rec.user_ids):
+            others = self.with_context(active_test=False).search_count(
+                [
+                    ("id", "!=", record.id),
+                    ("model_id", "=", record.model_id.id),
+                    ("active", "=", True),
+                    ("user_ids", "=", False),
+                ]
+            )
+            if others:
+                raise ValidationError(
+                    _(
+                        "The model '%(name)s' already has a rule for all users. "
+                        "Select the users this rule applies to, or edit the "
+                        "existing rule.",
+                        name=record.model_id.model,
+                    )
+                )
+
     @api.onchange("no_access")
     def _onchange_no_access(self):
         if self.no_access:
@@ -45,14 +92,65 @@ class McpEnabledModel(models.Model):
             self.allow_method_calls = False
 
     # ------------------------------------------------------------------
-    # Règle d'accès : configuration explicite, sinon lecture par défaut
+    # Règle d'accès : configurations de l'utilisateur, sinon lecture par défaut
+    #
+    # Les contrôles reçoivent l'environnement ``sudo()`` d'un environnement
+    # utilisateur : ``sudo()`` garde l'identifiant de l'utilisateur, qui entre donc dans
+    # la clé des caches ``ormcache`` (``self.env.uid``).
     # ------------------------------------------------------------------
     @api.model
-    def _mcp_get_config(self, model_name):
-        """Configuration active d'un modèle (vide si aucune)."""
+    def _mcp_get_configs(self, model_name, user_id=None):
+        """Configurations actives d'un modèle qui s'appliquent à un utilisateur.
+
+        Une règle sans utilisateur s'applique à tout le monde ; une règle avec des
+        utilisateurs ne s'applique qu'à eux. Vide si aucune règle ne concerne
+        l'utilisateur (le modèle suit alors la règle par défaut).
+        """
+        user_id = user_id or self.env.uid
         return self.search(
-            [("model_name", "=", model_name), ("active", "=", True)], limit=1
+            [
+                ("model_name", "=", model_name),
+                ("active", "=", True),
+                "|",
+                ("user_ids", "=", False),
+                ("user_ids", "in", [user_id]),
+            ]
         )
+
+    @api.model
+    def _mcp_default_rights(self):
+        """Droits d'un modèle sans règle applicable : lecture seule."""
+        return {op: op == "read" for op in OPERATIONS} | {"method_calls": False}
+
+    @api.model
+    def _mcp_combine_configs(self, configs):
+        """Droits cumulés de plusieurs règles ; ``None`` si le modèle est bloqué.
+
+        Les droits s'additionnent (un droit accordé par une règle suffit), sauf
+        « No Access » : une règle de blocage applicable l'emporte sur toutes les
+        autres, pour qu'une règle par utilisateur ne rouvre pas un modèle fermé à tous.
+        """
+        if any(config.no_access for config in configs):
+            return None
+        rights = {
+            op: any(config["allow_" + op] for config in configs) for op in OPERATIONS
+        }
+        rights["method_calls"] = any(config.allow_method_calls for config in configs)
+        return rights
+
+    @api.model
+    def _mcp_get_rights(self, model_name, user_id=None):
+        """Droits MCP d'un utilisateur sur un modèle ; ``None`` si le modèle est bloqué.
+
+        Aucune règle applicable : lecture seule si le modèle est lisible par défaut,
+        sinon ``None``.
+        """
+        configs = self._mcp_get_configs(model_name, user_id)
+        if configs:
+            return self._mcp_combine_configs(configs)
+        if self._mcp_is_default_readable(model_name):
+            return self._mcp_default_rights()
+        return None
 
     @api.model
     def _mcp_is_default_readable(self, model_name):
@@ -71,15 +169,12 @@ class McpEnabledModel(models.Model):
         return not (model._abstract or model._transient)
 
     @api.model
-    @tools.ormcache("model_name")
+    @tools.ormcache("model_name", "self.env.uid")
     def is_model_enabled(self, model_name):
-        config = self._mcp_get_config(model_name)
-        if config:
-            return not config.no_access
-        return self._mcp_is_default_readable(model_name)
+        return self._mcp_get_rights(model_name) is not None
 
     @api.model
-    @tools.ormcache("model_name", "operation")
+    @tools.ormcache("model_name", "operation", "self.env.uid")
     def check_model_operation_enabled(self, model_name, operation):
         if operation not in OPERATIONS:
             raise ValidationError(
@@ -88,40 +183,43 @@ class McpEnabledModel(models.Model):
         return self._mcp_operations(model_name).get(operation, False)
 
     @api.model
-    @tools.ormcache("model_name")
+    @tools.ormcache("model_name", "self.env.uid")
     def is_method_call_enabled(self, model_name):
-        config = self._mcp_get_config(model_name)
-        return bool(config and not config.no_access and config.allow_method_calls)
+        rights = self._mcp_get_rights(model_name)
+        return bool(rights and rights["method_calls"])
 
     @api.model
-    def _mcp_operations(self, model_name):
+    def _mcp_operations(self, model_name, user_id=None):
         """Opérations permises sur un modèle ; dictionnaire vide si bloqué."""
-        config = self._mcp_get_config(model_name)
-        if config:
-            if config.no_access:
-                return {}
-            return {op: bool(config["allow_" + op]) for op in OPERATIONS}
-        if self._mcp_is_default_readable(model_name):
-            return {op: op == "read" for op in OPERATIONS}
-        return {}
+        rights = self._mcp_get_rights(model_name, user_id)
+        if rights is None:
+            return {}
+        return {op: rights[op] for op in OPERATIONS}
 
     @api.model
     def _mcp_effective_models(self, user_env):
         """Modèles accessibles par MCP pour l'utilisateur de ``user_env``.
 
         Même format que ``controllers.utils.get_enabled_models`` du module d'origine.
-        Les modèles configurés (non bloqués) sont toujours listés ; les modèles lus
-        par défaut ne le sont que si l'utilisateur a le droit de les lire, pour ne
-        pas proposer à l'IA des centaines de modèles inutilisables.
+        Les modèles dont une règle s'applique à l'utilisateur (non bloqués) sont
+        toujours listés ; les modèles lus par défaut ne le sont que si l'utilisateur
+        a le droit de les lire, pour ne pas proposer à l'IA des centaines de modèles
+        inutilisables.
         """
-        configs = self.search([("active", "=", True)])
-        configured = {config.model_name: config for config in configs}
+        user_id = user_env.uid
+        configured = {}
+        for config in self.search([("active", "=", True)]):
+            if not config.user_ids or user_id in config.user_ids.ids:
+                configured[config.model_name] = (
+                    configured.get(config.model_name, self.browse()) | config
+                )
         entries = {}
         for model_name in self.env.registry:
-            config = configured.get(model_name)
-            if config:
-                if not config.no_access:
-                    entries[model_name] = self._mcp_operations(model_name)
+            configs = configured.get(model_name)
+            if configs:
+                rights = self._mcp_combine_configs(configs)
+                if rights is not None:
+                    entries[model_name] = {op: rights[op] for op in OPERATIONS}
             elif self._mcp_is_default_readable(model_name) and self._mcp_user_can_read(
                 user_env, model_name
             ):

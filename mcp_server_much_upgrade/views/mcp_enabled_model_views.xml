@@ -8,6 +8,14 @@
             <xpath expr="//list" position="attributes">
                 <attribute name="decoration-danger">no_access</attribute>
             </xpath>
+            <xpath expr="//field[@name='model_name']" position="after">
+                <field
+                    name="user_ids"
+                    widget="many2many_tags"
+                    placeholder="All users"
+                    optional="show"
+                />
+            </xpath>
             <xpath expr="//field[@name='allow_read']" position="before">
                 <field name="no_access" widget="boolean_toggle" />
             </xpath>
@@ -40,6 +48,24 @@
                     Odoo access rights of the user. Configure a model to grant more
                     operations, or tick No Access to block it.
                 </div>
+                <div
+                    class="alert alert-warning mb-0"
+                    role="status"
+                    invisible="user_ids or not active"
+                >
+                    No user selected: this rule applies to all users.
+                </div>
+                <div class="alert alert-info mb-0" role="status" invisible="not user_ids">
+                    This rule only applies to the selected users. The rights of the rules that apply to a user add up, except No Access, which always wins.
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='active']" position="after">
+                <field
+                    name="user_ids"
+                    widget="many2many_tags"
+                    placeholder="All users"
+                    options="{'no_create': True, 'no_open': True}"
+                />
             </xpath>
             <xpath expr="//field[@name='allow_read']" position="before">
                 <field name="no_access" />
@@ -67,8 +93,14 @@
         <field name="model">mcp.enabled.model</field>
         <field name="inherit_id" ref="mcp_server.mcp_enabled_model_view_search" />
         <field name="arch" type="xml">
+            <xpath expr="//field[@name='model_name']" position="after">
+                <field name="user_ids" />
+            </xpath>
             <xpath expr="//filter[@name='allow_read']" position="before">
                 <filter string="No Access" name="no_access" domain="[('no_access', '=', True)]" />
+                <filter string="All Users" name="all_users" domain="[('user_ids', '=', False)]" />
+                <filter string="Specific Users" name="specific_users" domain="[('user_ids', '!=', False)]" />
+                <separator />
             </xpath>
         </field>
     </record>
