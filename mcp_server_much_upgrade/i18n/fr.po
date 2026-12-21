@@ -249,3 +249,87 @@ msgid ""
 "model can have several rules: the rights of all the rules that apply to a "
 "user add up (except No Access, which always wins)."
 msgstr "Utilisateurs auxquels s'applique la règle. Laisser vide pour l'appliquer à tous les utilisateurs. Un modèle peut avoir plusieurs règles : les droits de toutes les règles qui s'appliquent à un utilisateur s'additionnent (sauf Aucun accès, qui l'emporte toujours)."
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_tools_translation.py:0
+msgid "%(count)s translation entries for %(model)s %(id)s, field '%(field)s'"
+msgstr "%(count)s traductions pour %(model)s %(id)s, champ « %(field)s »"
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_tools_translation.py:0
+msgid "'%s' must be valid JSON."
+msgstr "« %s » doit être du JSON valide."
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_tools_translation.py:0
+msgid "'langs' must be a list of language codes."
+msgstr "« langs » doit être une liste de codes de langue."
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_tools_translation.py:0
+msgid "'translations' must be an object {language code: translation}."
+msgstr "« translations » doit être un objet {code de langue : traduction}."
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_tools_translation.py:0
+msgid "Field '%(field)s' of model '%(model)s' is not translatable."
+msgstr "Le champ « %(field)s » du modèle « %(model)s » n'est pas traduisible."
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_tools_translation.py:0
+msgid "For this field, the translations of '%s' must be an object {original term: translated term}; get the terms with get_record_translations."
+msgstr "Pour ce champ, les traductions de « %s » doivent être un objet {terme d'origine : terme traduit} ; les termes sont donnés par get_record_translations."
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_tools_translation.py:0
+msgid "Invalid field '%(field)s' on model '%(model)s'"
+msgstr "Champ « %(field)s » invalide sur le modèle « %(model)s »"
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_tools_translation.py:0
+msgid "Language codes must be non-empty strings."
+msgstr "Les codes de langue doivent être des textes non vides."
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_tools_translation.py:0
+msgid "Nothing was updated: the field '%(field)s' of '%(model)s' cannot be translated on this record."
+msgstr "Rien n'a été modifié : le champ « %(field)s » de « %(model)s » ne peut pas être traduit sur cet enregistrement."
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_tools_translation.py:0
+msgid "Successfully updated the translations (%(langs)s) of %(model)s %(id)s, field '%(field)s'"
+msgstr "Traductions (%(langs)s) de %(model)s %(id)s, champ « %(field)s », mises à jour"
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_tools_translation.py:0
+msgid "The original text of field '%s' is empty: write it first, a translation needs a source."
+msgstr "Le texte d'origine du champ « %s » est vide : écrivez-le d'abord, une traduction a besoin d'une source."
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_tools_translation.py:0
+msgid "The source language (%s) cannot be written through the translation tools: it would overwrite the original text. Use update_record to change the original text."
+msgstr "La langue source (%s) ne peut pas être écrite par les outils de traduction : cela écraserait le texte d'origine. Utilisez update_record pour modifier le texte d'origine."
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_tools_translation.py:0
+msgid "The translation of '%s' must be a string (or null)."
+msgstr "La traduction de « %s » doit être un texte (ou null)."
+
+#. module: mcp_server_much_upgrade
+#. odoo-python
+#: code:addons/mcp_server_much_upgrade/models/mcp_tools_translation.py:0
+msgid "The translation of a term must be a string: %s"
+msgstr "La traduction d'un terme doit être un texte : %s"

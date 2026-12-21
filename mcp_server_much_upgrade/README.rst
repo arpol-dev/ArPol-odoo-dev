@@ -68,6 +68,32 @@ Rules per user
 * The rules are ordinary records (MCP > Models), not code: they can be reviewed and
   changed without a deployment.
 
+Translation tools
+=================
+
+Two tools give MCP clients the native Odoo 18 translation methods, which
+``update_record`` (writes in one language, the source one by default) and
+``call_model_method`` (refuses the generic ORM methods) cannot reach:
+
+* ``get_record_translations(model, record_id, field, langs)`` wraps
+  ``get_field_translations``. Gated by the **read** right of the model.
+* ``update_record_translations(model, record_id, field, translations)`` wraps
+  ``update_field_translations``. Gated by the **write** right of the model, so it follows
+  the model configuration and the rules per user. A read-only OAuth session does not see it.
+
+The format depends on the field. Simple fields (``mail.template.subject`` and
+``body_html``, translated as a whole): ``{"fr_FR": "text"}``, ``null`` removes the
+translation. Fields translated by terms (most other HTML fields): ``{"fr_FR": {"original
+term": "translated term"}}``; ``get_record_translations`` returns the terms
+(``terms_based``).
+
+* **The source language is never written**: ``en_US`` (and the base language of the record)
+  is refused with an explicit error, and a translation of an empty original text is refused.
+  Use ``update_record`` to change the original text.
+* The languages must be installed. Odoo's access rights and record rules apply to the
+  calling user. ``allow_method_calls`` is not needed and does not open
+  ``update_field_translations`` in ``call_model_method``: only these two tools do.
+
 Credits
 =======
 
