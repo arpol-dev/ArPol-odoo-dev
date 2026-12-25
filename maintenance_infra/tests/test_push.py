@@ -12,7 +12,9 @@ class TestInfraPush(InfraCase):
         result = self.Push.receive(self.server, self.payload())
         self.assertEqual(result["equipment_id"], self.server.id)
         self.assertTrue(self.server.infra_last_push)
-        self.assertEqual(result["services"], 2)
+        self.assertEqual(len(result["services"]), 2)
+        self.assertEqual(result["services_in_error"], 0)
+        self.assertEqual(result["name"], self.server.name)
         self.assertEqual(self.server.infra_push_state, "ok")
 
     def test_push_refused_for_another_machine(self):

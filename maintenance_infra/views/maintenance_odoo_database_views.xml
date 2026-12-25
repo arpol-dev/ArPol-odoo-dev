@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="maintenance_odoo_database_view_form_infra" model="ir.ui.view">
+        <field name="name">maintenance.odoo.database.form.infra</field>
+        <field name="model">maintenance.odoo.database</field>
+        <field name="inherit_id" ref="maintenance_sw_odoo.maintenance_odoo_database_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//h1" position="after">
+                <group>
+                    <field name="customer_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

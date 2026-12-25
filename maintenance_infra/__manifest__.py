@@ -23,6 +23,7 @@ Maintenance - Infrastructure Links and Push
     "category": "Manufacturing/Maintenance",
     "depends": [
         "maintenance_sw_discovery",
+        "maintenance_sw_odoo",
         "maintenance_sw_docker",
         "helpdesk",
         "project",
@@ -32,7 +33,9 @@ Maintenance - Infrastructure Links and Push
         "data/ir_config_parameter.xml",
         "data/ir_cron.xml",
         "views/maintenance_infra_link_views.xml",
+        "views/maintenance_infra_push_log_views.xml",
         "views/maintenance_equipment_views.xml",
+        "views/maintenance_odoo_database_views.xml",
         "views/helpdesk_ticket_views.xml",
         "views/project_task_views.xml",
     ],

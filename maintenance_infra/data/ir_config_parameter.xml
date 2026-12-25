@@ -4,4 +4,8 @@
         <field name="key">maintenance_infra.silence_hours</field>
         <field name="value">5</field>
     </record>
+    <record id="config_infra_push_log_retention_days" model="ir.config_parameter">
+        <field name="key">maintenance_infra.push_log_retention_days</field>
+        <field name="value">90</field>
+    </record>
 </odoo>

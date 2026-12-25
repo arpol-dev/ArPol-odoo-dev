@@ -43,10 +43,34 @@ class MaintenanceInfraPush(models.AbstractModel):
             self._sync_services(root, services)
             root.infra_last_push = fields.Datetime.now()
             root._infra_check_alerts()
+        return self._server_summary(root)
+
+    @api.model
+    def _server_summary(self, root):
+        """What the server gets back: its state, its Odoo versions, images and databases.
+        A database without a customer is reported with an empty customer."""
+        inside = self.env["maintenance.equipment"].search([("id", "child_of", root.id)])
+        databases = self.env["maintenance.odoo.database"].search([("equipment_id", "in", inside.ids)])
+        services = root.infra_service_ids
         return {
             "equipment_id": root.id,
-            "services": len(services),
-            "services_in_error": len([s for s in services if s["state"] == "error"]),
+            "name": root.name,
+            "services": [
+                {"kind": s.kind, "name": s.name, "state": s.state, "raw_state": s.raw_state}
+                for s in services
+            ],
+            "services_in_error": len(services.filtered(lambda s: s.state == "error")),
+            "odoo_versions": sorted({
+                e.software_version_id.display_name for e in inside
+                if e.software_version_id and e.software_version_id.product_id.name == "Odoo"
+            }),
+            "images": sorted({e.docker_image_id.display_name for e in inside if e.docker_image_id}),
+            "databases": [{
+                "name": database.name,
+                "equipment": database.equipment_id.name,
+                "customer": database.customer_id.name or "",
+                "modules": database.module_count,
+            } for database in databases.sorted("name")],
         }
 
     @api.model

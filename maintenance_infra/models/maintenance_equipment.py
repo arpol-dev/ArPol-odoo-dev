@@ -100,6 +100,16 @@ class MaintenanceEquipment(models.Model):
             },
         }
 
+    def action_view_push_logs(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Received Pushes"),
+            "res_model": "maintenance.infra.push.log",
+            "view_mode": "list,form",
+            "domain": [("equipment_id", "=", self.id)],
+        }
+
     def _infra_alert_user(self):
         user_id = int(self.env["ir.config_parameter"].sudo().get_param(ALERT_USER_PARAM) or 0)
         return self.env["res.users"].browse(user_id).exists() or self.env.ref("base.user_admin")

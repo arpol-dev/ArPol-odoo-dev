@@ -21,6 +21,8 @@
                                     confirm="The previous token will stop working. Continue?"/>
                         </group>
                     </group>
+                    <button name="action_view_push_logs" type="object" string="Received Pushes"
+                            icon="fa-history"/>
                     <field name="infra_service_ids" readonly="1">
                         <list decoration-danger="state == 'error'" decoration-warning="state == 'warning'">
                             <field name="name"/>

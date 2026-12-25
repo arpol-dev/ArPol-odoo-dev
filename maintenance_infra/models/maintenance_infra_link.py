@@ -27,8 +27,8 @@ class MaintenanceInfraLink(models.Model):
     target_kind = fields.Char(compute="_compute_target_kind", string="Kind")
     customer_id = fields.Many2one(
         "res.partner", string="Customer", compute="_compute_customer_id",
-        help="Read from the element: a server's customer, or the customer of the server "
-        "hosting a database, a module or an image.",
+        help="Read from the element: the customer of a server or of a database (a module "
+        "takes the customer of its database), or of the server running an image.",
     )
 
     @api.model
@@ -57,9 +57,9 @@ class MaintenanceInfraLink(models.Model):
         if target._name == "maintenance.equipment":
             return target.customer_id
         if target._name == "maintenance.odoo.database":
-            return target.equipment_id.customer_id
+            return target.customer_id
         if target._name == "maintenance.odoo.module":
-            return target.database_id.equipment_id.customer_id
+            return target.database_id.customer_id
         if target._name == "docker.image":
             return target.container_ids.filtered("customer_id")[:1].customer_id
         return self.env["res.partner"]
