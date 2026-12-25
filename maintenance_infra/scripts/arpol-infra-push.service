@@ -1,0 +1,14 @@
+# arpol-infra-push.service — envoi nocturne de l'inventaire et de l'état des services à arpol.fr.
+# Installation (root) : copier ce fichier et arpol-infra-push.timer dans /etc/systemd/system/,
+# puis : systemctl daemon-reload && systemctl enable --now arpol-infra-push.timer
+[Unit]
+Description=Envoi de l'inventaire et de l'état des services à arpol.fr
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/arpol-infra-push.sh --sudo
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=1h

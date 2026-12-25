@@ -16,7 +16,7 @@ Maintenance - Infrastructure Links and Push
   the services of the server. The inventory is applied with the discovery importer (only for a
   server already imported once); the date of the last push is kept.
 - Alerts (activities for the configured user): a service in error, or a server silent for more
-  than 36 hours.
+  than 5 hours (parameter maintenance_infra.silence_hours).
 """,
     "author": "Armand Polmard",
     "website": "https://arpol.fr",
@@ -29,6 +29,7 @@ Maintenance - Infrastructure Links and Push
     ],
     "data": [
         "security/ir.model.access.csv",
+        "data/ir_config_parameter.xml",
         "data/ir_cron.xml",
         "views/maintenance_infra_link_views.xml",
         "views/maintenance_equipment_views.xml",

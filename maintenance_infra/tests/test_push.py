@@ -1,3 +1,4 @@
+from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 
@@ -65,4 +66,11 @@ class TestInfraPush(InfraCase):
     def test_push_state_late_after_silence(self):
         self.server.infra_last_push = "2020-01-01 00:00:00"
         self.server.invalidate_recordset(["infra_push_state"])
+        self.assertEqual(self.server.infra_push_state, "late")
+
+    def test_push_state_follows_silence_delay(self):
+        now = fields.Datetime.now()
+        self.server.infra_last_push = fields.Datetime.subtract(now, hours=4)
+        self.assertEqual(self.server.infra_push_state, "ok")
+        self.server.infra_last_push = fields.Datetime.subtract(now, hours=6)
         self.assertEqual(self.server.infra_push_state, "late")

@@ -1,0 +1,12 @@
+# arpol-infra-push.timer — déclenche arpol-infra-push.service chaque nuit à minuit.
+# Le serveur doit pousser avant 5 h du matin, sinon arpol.fr alerte (maintenance_infra.silence_hours).
+[Unit]
+Description=Envoi nocturne de l'inventaire à arpol.fr (minuit)
+
+[Timer]
+OnCalendar=*-*-* 00:00:00
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

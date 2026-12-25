@@ -5,7 +5,8 @@ from datetime import timedelta
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
-SILENCE_DELAY = timedelta(hours=36)
+DEFAULT_SILENCE_HOURS = 5
+SILENCE_PARAM = "maintenance_infra.silence_hours"
 ALERT_USER_PARAM = "maintenance_infra.alert_user_id"
 SUMMARY_SILENT = "[infra] Server no longer reports"
 SUMMARY_SERVICE = "[infra] Service in error: %s"
@@ -33,15 +34,27 @@ class MaintenanceEquipment(models.Model):
         compute="_compute_infra_service_error_count", string="Services in Error"
     )
 
+    @api.model
+    def _infra_silence_delay(self):
+        """Delay without a push after which a server is reported silent (parameter
+        maintenance_infra.silence_hours, 5 hours by default)."""
+        value = self.env["ir.config_parameter"].sudo().get_param(SILENCE_PARAM)
+        try:
+            hours = float(value)
+        except (TypeError, ValueError):
+            hours = 0
+        return timedelta(hours=hours if hours > 0 else DEFAULT_SILENCE_HOURS)
+
     @api.depends("infra_token_hash", "infra_last_push")
     def _compute_infra_push_state(self):
         now = fields.Datetime.now()
+        silence = self._infra_silence_delay()
         for equipment in self:
             if not equipment.infra_token_hash:
                 equipment.infra_push_state = "none"
             elif not equipment.infra_last_push:
                 equipment.infra_push_state = "never"
-            elif now - equipment.infra_last_push > SILENCE_DELAY:
+            elif now - equipment.infra_last_push > silence:
                 equipment.infra_push_state = "late"
             else:
                 equipment.infra_push_state = "ok"
@@ -116,11 +129,12 @@ class MaintenanceEquipment(models.Model):
         """Alerts for silent servers and services in error. Each condition is raised once and
         closed when it clears."""
         now = fields.Datetime.now()
+        silence = self._infra_silence_delay()
         for equipment in self.filtered("infra_token_hash"):
             if equipment.infra_last_push:
-                silent = now - equipment.infra_last_push > SILENCE_DELAY
+                silent = now - equipment.infra_last_push > silence
             else:
-                silent = now - (equipment.infra_token_date or now) > SILENCE_DELAY
+                silent = now - (equipment.infra_token_date or now) > silence
             if silent:
                 equipment._infra_alert(
                     SUMMARY_SILENT,

@@ -51,3 +51,25 @@ class TestInfraAlert(InfraCase):
         self.Push.receive(self.server, self.payload())
         self.server._cron_infra_check()
         self.assertFalse(self.activities(SILENT))
+
+    def test_silence_delay_is_five_hours_by_default(self):
+        self.assertEqual(self.env["maintenance.equipment"]._infra_silence_delay().total_seconds(),
+                         5 * 3600)
+        self.server.infra_last_push = fields.Datetime.subtract(fields.Datetime.now(), hours=4)
+        self.server._cron_infra_check()
+        self.assertFalse(self.activities(SILENT))
+        self.server.infra_last_push = fields.Datetime.subtract(fields.Datetime.now(), hours=6)
+        self.server._cron_infra_check()
+        self.assertEqual(len(self.activities(SILENT)), 1)
+
+    def test_silence_delay_is_configurable(self):
+        self.env["ir.config_parameter"].sudo().set_param("maintenance_infra.silence_hours", "1")
+        self.server.infra_last_push = fields.Datetime.subtract(fields.Datetime.now(), hours=2)
+        self.server._cron_infra_check()
+        self.assertEqual(len(self.activities(SILENT)), 1)
+        self.assertEqual(self.server.infra_push_state, "late")
+
+    def test_invalid_silence_delay_falls_back_to_five_hours(self):
+        self.env["ir.config_parameter"].sudo().set_param("maintenance_infra.silence_hours", "abc")
+        self.assertEqual(self.env["maintenance.equipment"]._infra_silence_delay().total_seconds(),
+                         5 * 3600)

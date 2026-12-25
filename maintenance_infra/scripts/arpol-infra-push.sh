@@ -17,8 +17,10 @@
 #   ARPOL_INFRA_SERVICES="nginx postgresql docker"             # unités systemd à surveiller
 #   ARPOL_INFRA_CONTAINERS="^myc_odoo"                         # regex des conteneurs Docker (optionnel)
 #
-# Cron nocturne, root (exemple) :
-#   17 3 * * * /usr/local/bin/arpol-infra-push.sh --sudo >>/var/log/arpol-infra-push.log 2>&1
+# Planification : chaque nuit à minuit, pour un envoi avant 5 h du matin (délai d'alerte).
+#   - systemd (recommandé) : arpol-infra-push.service et arpol-infra-push.timer de ce dossier ;
+#     vérifier avec `systemctl list-timers arpol-infra-push.timer`.
+#   - ou cron, root : 0 0 * * * /usr/local/bin/arpol-infra-push.sh --sudo >>/var/log/arpol-infra-push.log 2>&1
 #
 # Le jeton n'est jamais affiché ni passé en argument (curl le lit dans un fichier temporaire).
 
