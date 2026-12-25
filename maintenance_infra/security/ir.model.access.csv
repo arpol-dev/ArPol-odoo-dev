@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_maintenance_infra_link_user,access.maintenance.infra.link.user,model_maintenance_infra_link,base.group_user,1,1,1,1
+access_maintenance_infra_service_user,access.maintenance.infra.service.user,model_maintenance_infra_service,base.group_user,1,0,0,0
+access_maintenance_infra_service_manager,access.maintenance.infra.service.manager,model_maintenance_infra_service,maintenance.group_equipment_manager,1,1,1,1

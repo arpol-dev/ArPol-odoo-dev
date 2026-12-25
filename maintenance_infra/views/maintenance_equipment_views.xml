@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="maintenance_equipment_view_form_infra" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.infra</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='maintenance']" position="after">
+                <page name="infra_push" string="Nightly Push">
+                    <group>
+                        <group>
+                            <field name="infra_token_hint"/>
+                            <field name="infra_token_date"/>
+                            <field name="infra_last_push"/>
+                            <field name="infra_push_state"/>
+                        </group>
+                        <group>
+                            <button name="action_generate_push_token" type="object"
+                                    string="Create or Replace Push Token"
+                                    invisible="not discovery_key"
+                                    confirm="The previous token will stop working. Continue?"/>
+                        </group>
+                    </group>
+                    <field name="infra_service_ids" readonly="1">
+                        <list decoration-danger="state == 'error'" decoration-warning="state == 'warning'">
+                            <field name="name"/>
+                            <field name="kind"/>
+                            <field name="raw_state"/>
+                            <field name="state" widget="badge"/>
+                            <field name="detail"/>
+                            <field name="last_check"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="maintenance_infra_link_view_list" model="ir.ui.view">
+        <field name="name">maintenance.infra.link.list</field>
+        <field name="model">maintenance.infra.link</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="target"/>
+                <field name="target_kind" optional="show"/>
+                <field name="customer_id" readonly="1" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="maintenance_infra_service_view_list" model="ir.ui.view">
+        <field name="name">maintenance.infra.service.list</field>
+        <field name="model">maintenance.infra.service</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'error'" decoration-warning="state == 'warning'">
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="raw_state"/>
+                <field name="state" widget="badge"/>
+                <field name="detail"/>
+                <field name="last_check"/>
+            </list>
+        </field>
+    </record>
+</odoo>
