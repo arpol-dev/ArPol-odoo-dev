@@ -38,6 +38,19 @@ n'est pas saisi). Une base sans client est acceptée : son lien affiche un clien
 5. **Redémarrage** : le conteneur Odoo de production (`myc_odoo-v18_1`) ne redémarre qu'après
    annonce et accord d'Armand, en stop + start (jamais `compose up <service>`).
 
+## 2 bis. Constat du 25/12 (inventaire lecture seule du VPS)
+
+- `nginx` et `postgresql` **ne sont pas des unités systemd** actives sur ce VPS : les services tournent
+  en conteneurs (`myc_*`). Une liste de surveillance `nginx postgresql docker` provoquerait une
+  fausse alerte « inactive » en permanence.
+- Configuration retenue pour arpol : `ARPOL_INFRA_SERVICES="docker"` (unité systemd) et
+  `ARPOL_INFRA_CONTAINERS="^myc_(odoo-v18_1|odoo-v16_1|demeter_1|postgres_1|frontend_1)$"`, tous
+  `running` au relevé.
+- **Répartition des bases** (relevé inventaire) : `arpol.fr` est servie par `myc_odoo-v18_1` (Odoo 18) ;
+  `lemoineauchanteur.fr` est servie par `myc_odoo-v16_1` (Odoo 16) ; `demeter.arpol.fr` par
+  `myc_demeter_1`. Le conteneur `myc_odoo-v16_1` doit donc rester surveillé pour que la base
+  `lemoineauchanteur.fr` apparaisse dans le retour du serveur.
+
 ## 3. Étape A — copie de test sur le VPS (avant toute prod)
 
 But : valider l'installation et le test complet sans toucher à arpol.fr.
